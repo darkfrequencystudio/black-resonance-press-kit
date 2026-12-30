@@ -1,0 +1,71 @@
+/* Pictures open over the page. Close: button, Esc, a click beside the picture, or "back" in the browser. Without JavaScript the links simply open the files. */
+(() => {
+  const box = document.querySelector('dialog'), stage = box.querySelector('.stage'), img = stage.querySelector('img');
+  const $ = (s) => box.querySelector(s);
+  let list = [], at = 0, from = null;
+  const show = (i) => {
+    at = (i + list.length) % list.length;
+    const a = list[at], full = new Image();
+    img.src = a.querySelector('img').src;               // the small one at once, the full file when it is here
+    img.alt = a.dataset.cap; img.width = a.dataset.w; img.height = a.dataset.h;
+    full.onload = () => { if (list[at] === a) img.src = full.src; };
+    full.src = a.href;
+    $('output').textContent = `${at + 1} / ${list.length}`;
+    $('.cap').textContent = a.dataset.cap;
+    $('.save').href = a.href;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-cap]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    list = [...a.parentElement.closest('.shots,.arts').querySelectorAll('a[data-cap]')]; from = a;
+    show(list.indexOf(a)); box.showModal(); document.body.classList.add('locked');
+    history.pushState({ picture: 1 }, '');
+  });
+  const leave = () => { document.body.classList.remove('locked'); if (box.open) box.close(); from?.focus({ preventScroll: true }); };
+  const close = () => (history.state?.picture ? history.back() : leave());
+  addEventListener('popstate', leave);
+  if (history.state?.picture) history.replaceState(null, '');
+  box.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  $('.close').onclick = close;
+  $('.prev').onclick = () => show(at - 1);
+  $('.next').onclick = () => show(at + 1);
+  stage.addEventListener('click', (e) => { if (!e.target.closest('button')) close(); });
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  let x0 = null;
+  stage.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  stage.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
+})();
+
+/* The strings above the sections: they swing when the pointer crosses them, and once softly when they come into view. */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for (const svg of document.querySelectorAll('.string')) {
+    const paths = svg.querySelectorAll('path'), W = 1000, M = 28;
+    const line = (d) => { for (const p of paths) p.setAttribute('d', d); };
+    let amp = 0, where = .5, t0 = 0, run = 0, side = 0;
+    const draw = (now) => {
+      const t = (now - t0) / 1000, a = amp * Math.exp(-2.6 * t);
+      let d = `M0 ${M}`;
+      for (let i = 1; i <= 50; i++) {
+        const x = i / 50; let y = 0;
+        for (const n of [1, 2, 3]) y += Math.sin(n * Math.PI * x) * Math.sin(n * Math.PI * where) / (n * n) * Math.cos(t * 34 * n);
+        d += `L${x * W} ${(M + a * y).toFixed(2)}`;
+      }
+      if (a < .25) { line(`M0 ${M}H${W}`); svg.classList.remove('hit'); run = 0; return; }
+      if (t > .25) svg.classList.remove('hit');
+      line(d); run = requestAnimationFrame(draw);
+    };
+    const pluck = (x, power, light = true) => { if (still) return; where = Math.min(.92, Math.max(.08, x)); amp = power; t0 = performance.now(); if (light) svg.classList.add('hit'); if (!run) run = requestAnimationFrame(draw); };
+    svg.addEventListener('pointerenter', () => { side = 0; });
+    svg.addEventListener('pointermove', (e) => {
+      const r = svg.getBoundingClientRect(), now = Math.sign(e.clientY - r.top - r.height / 2);
+      if (side && now && now !== side) pluck((e.clientX - r.left) / r.width, Math.min(20, 9 + Math.abs(e.movementY) * .8));
+      if (now) side = now;
+    });
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); pluck(.3, 5, false); } }, { rootMargin: '0px 0px -15% 0px' }).observe(svg);
+  }
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const seen = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id)); }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section[id]').forEach((s) => seen.observe(s));
+})();
