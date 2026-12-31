@@ -66,6 +66,7 @@ You play a metal guitarist. During a show he hits a chord so heavy that the whol
 ## Logos and art
 
 - [Logo, transparent PNG, 1280x720](https://darkfrequencystudio.github.io/black-resonance-press-kit/logos/logo_transparent.png)
+- [Logo of the game menu, transparent PNG, 1258x758](https://darkfrequencystudio.github.io/black-resonance-press-kit/logos/menu_logo.png)
 - [Main capsule, 1232x706](https://darkfrequencystudio.github.io/black-resonance-press-kit/logos/capsule_main.png)
 - [Header, 920x430](https://darkfrequencystudio.github.io/black-resonance-press-kit/logos/header.png)
 - [Vertical capsule, 748x896](https://darkfrequencystudio.github.io/black-resonance-press-kit/logos/capsule_vertical.png)
