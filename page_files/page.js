@@ -6,7 +6,7 @@
   const show = (i) => {
     at = (i + list.length) % list.length;
     const a = list[at], full = new Image();
-    img.src = a.querySelector('img').src;               // the small one at once, the full file when it is here
+    const small = a.querySelector('img'); img.src = small.currentSrc || small.src;               // the small one at once, the full file when it is here
     img.alt = a.dataset.cap; img.width = a.dataset.w; img.height = a.dataset.h;
     full.onload = () => { if (list[at] === a) img.src = full.src; };
     full.src = a.href;
@@ -37,11 +37,17 @@
   stage.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1)); });
 })();
 
+/* Pictures of the trailers are loaded shortly before they are seen. */
+(() => {
+  const near = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; near.unobserve(e.target); } }, { rootMargin: '600px' });
+  document.querySelectorAll('video[data-poster]').forEach((v) => near.observe(v));
+})();
+
 /* The strings above the sections: they swing when the pointer crosses them, and once softly when they come into view. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  for (const svg of document.querySelectorAll('.string')) {
-    const paths = svg.querySelectorAll('path'), W = 1000, M = 28;
+  for (const svg of document.querySelectorAll('.string svg')) {
+    const box = svg.parentElement, paths = svg.querySelectorAll('path'), W = 1000, M = 28;
     const line = (d) => { for (const p of paths) p.setAttribute('d', d); };
     let amp = 0, where = .5, t0 = 0, run = 0, side = 0;
     const draw = (now) => {
@@ -52,11 +58,11 @@
         for (const n of [1, 2, 3]) y += Math.sin(n * Math.PI * x) * Math.sin(n * Math.PI * where) / (n * n) * Math.cos(t * 34 * n);
         d += `L${x * W} ${(M + a * y).toFixed(2)}`;
       }
-      if (a < .25) { line(`M0 ${M}H${W}`); svg.classList.remove('hit'); run = 0; return; }
-      if (t > .25) svg.classList.remove('hit');
+      if (a < .25) { line(`M0 ${M}H${W}`); box.classList.remove('hit'); run = 0; return; }
+      if (t > .25) box.classList.remove('hit');
       line(d); run = requestAnimationFrame(draw);
     };
-    const pluck = (x, power, light = true) => { if (still) return; where = Math.min(.92, Math.max(.08, x)); amp = power; t0 = performance.now(); if (light) svg.classList.add('hit'); if (!run) run = requestAnimationFrame(draw); };
+    const pluck = (x, power, light = true) => { if (still) return; where = Math.min(.92, Math.max(.08, x)); amp = power; t0 = performance.now(); if (light) box.classList.add('hit'); if (!run) run = requestAnimationFrame(draw); };
     svg.addEventListener('pointerenter', () => { side = 0; });
     svg.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect(), now = Math.sign(e.clientY - r.top - r.height / 2);
