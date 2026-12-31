@@ -43,6 +43,31 @@
   document.querySelectorAll('video[data-poster]').forEach((v) => near.observe(v));
 })();
 
+/* The sound of the strings: open strings of a real electric guitar, quiet. A browser allows sound only after the first click, tap or key on the page, and the files are loaded only then. */
+const ring = (() => {
+  const Ctx = window.AudioContext || window.webkitAudioContext, notes = {}, last = {}; let ctx;
+  const wake = () => {
+    if (!Ctx) return;
+    if (!ctx) {
+      ctx = new Ctx();
+      for (const { dataset: { note } } of document.querySelectorAll('.string')) notes[note] = fetch(`page_files/string_${note}.mp3`).then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).catch(() => null);
+    }
+    if (ctx.state !== 'running') ctx.resume();
+  };
+  for (const e of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(e, wake, { capture: true, passive: true });
+  return async (note, x, power) => {
+    if (!ctx || [...document.querySelectorAll('video')].some((v) => !v.paused)) return;          // never into a trailer
+    const asked = performance.now(), buffer = await notes[note];
+    if (!buffer || performance.now() - asked > 600) return;
+    const src = ctx.createBufferSource(), gain = ctx.createGain(), t = ctx.currentTime;
+    src.buffer = buffer; gain.gain.value = .02 * power;
+    last[note]?.gain.setTargetAtTime(0, t, .02);                                                  // a string sounds once at a time
+    last[note] = gain; src.connect(gain);
+    if (ctx.createStereoPanner) { const pan = ctx.createStereoPanner(); pan.pan.value = (x - .5) * .6; gain.connect(pan).connect(ctx.destination); } else gain.connect(ctx.destination);
+    src.start();
+  };
+})();
+
 /* The strings above the sections: they swing when the pointer crosses them, and once softly when they come into view. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -63,10 +88,12 @@
       line(d); run = requestAnimationFrame(draw);
     };
     const pluck = (x, power, light = true) => { if (still) return; where = Math.min(.92, Math.max(.08, x)); amp = power; t0 = performance.now(); if (light) box.classList.add('hit'); if (!run) run = requestAnimationFrame(draw); };
+    const hit = (x, power) => { pluck(x, power); ring(box.dataset.note, x, power); };
+    svg.addEventListener('click', (e) => { const r = svg.getBoundingClientRect(); hit((e.clientX - r.left) / r.width, 14); });
     svg.addEventListener('pointerenter', () => { side = 0; });
     svg.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect(), now = Math.sign(e.clientY - r.top - r.height / 2);
-      if (side && now && now !== side) pluck((e.clientX - r.left) / r.width, Math.min(20, 9 + Math.abs(e.movementY) * .8));
+      if (side && now && now !== side) hit((e.clientX - r.left) / r.width, Math.min(20, 9 + Math.abs(e.movementY) * .8));
       if (now) side = now;
     });
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); pluck(.3, 5, false); } }, { rootMargin: '0px 0px -15% 0px' }).observe(svg);
