@@ -18,8 +18,8 @@
     const a = e.target.closest('a[data-cap]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    list = [...a.parentElement.closest('.shots,.arts').querySelectorAll('a[data-cap]')]; from = a;
-    show(list.indexOf(a)); box.showModal(); document.body.classList.add('locked');
+    list = [...a.parentElement.closest('.shots,.arts,figure').querySelectorAll('a[data-cap]')]; from = a;
+    show(list.indexOf(a)); $('.prev').hidden = $('.next').hidden = list.length < 2; box.showModal(); document.body.classList.add('locked');
     history.pushState({ picture: 1 }, '');
   });
   const leave = () => { document.body.classList.remove('locked'); if (box.open) box.close(); from?.focus({ preventScroll: true }); };
@@ -42,6 +42,9 @@
   const near = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; near.unobserve(e.target); } }, { rootMargin: '600px' });
   document.querySelectorAll('video[data-poster]').forEach((v) => near.observe(v));
 })();
+
+/* The year in the footer: the page needs no new build on 1 January. */
+document.querySelectorAll('[data-year]').forEach((e) => { e.textContent = Math.max(+e.textContent, new Date().getFullYear()); });
 
 /* The sound of the strings: open strings of a real electric guitar, quiet. A browser allows sound only after the first click, tap or key on the page, and the files are loaded only then. */
 const ring = (() => {
@@ -68,9 +71,13 @@ const ring = (() => {
   };
 })();
 
-/* The strings above the sections: they swing when the pointer crosses them, and once softly when they come into view. */
+/* The strings above the sections: they swing when the pointer crosses them slowly, and once softly when they come into view. */
 (() => {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Only a slow pointer touches the strings: whoever just moves the mouse over the page hears and sees nothing. Speed of the last 80 ms, pixels per millisecond.
+  const SLOW = .35; let trail = [];
+  const speed = () => { const a = trail[0], b = trail.at(-1); return trail.length > 1 && b.t > a.t ? Math.hypot(b.x - a.x, b.y - a.y) / (b.t - a.t) : 0; };
+  addEventListener('pointermove', (e) => { trail = [...trail.filter((p) => e.timeStamp - p.t < 80), { x: e.clientX, y: e.clientY, t: e.timeStamp }]; }, { capture: true, passive: true });
   for (const svg of document.querySelectorAll('.string svg')) {
     const box = svg.parentElement, paths = svg.querySelectorAll('path'), W = 1000, M = 28;
     const line = (d) => { for (const p of paths) p.setAttribute('d', d); };
@@ -93,7 +100,7 @@ const ring = (() => {
     svg.addEventListener('pointerenter', () => { side = 0; });
     svg.addEventListener('pointermove', (e) => {
       const r = svg.getBoundingClientRect(), now = Math.sign(e.clientY - r.top - r.height / 2);
-      if (side && now && now !== side) hit((e.clientX - r.left) / r.width, Math.min(20, 9 + Math.abs(e.movementY) * .8));
+      if (side && now && now !== side && speed() < SLOW) hit((e.clientX - r.left) / r.width, 11 + speed() * 20);
       if (now) side = now;
     });
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); pluck(.3, 5, false); } }, { rootMargin: '0px 0px -15% 0px' }).observe(svg);

@@ -33,6 +33,7 @@ You play a metal guitarist. During a show he hits a chord so heavy that the whol
 
 - [Press kit in English](https://darkfrequencystudio.github.io/black-resonance-press-kit/)
 - [Press kit in Russian](https://darkfrequencystudio.github.io/black-resonance-press-kit/ru.html)
+- [How the game is made: problems, tests, bot, AI agents, stack](https://darkfrequencystudio.github.io/black-resonance-press-kit/how-its-made.html)
 - [All pictures and logos, ZIP](https://darkfrequencystudio.github.io/black-resonance-press-kit/BlackResonance_PressKit.zip)
 
 ## Trailers
