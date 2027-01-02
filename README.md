@@ -38,8 +38,8 @@ You play a metal guitarist. During a show he hits a chord so heavy that the whol
 
 ## Trailers
 
-- [The battle, MP4, 1080p60, 85 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer.mp4): Fights, bosses and the hero of the game. On YouTube: https://youtu.be/6XCiB58h-p8
-- [How the game works, MP4, 1080p60, 89 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer2.mp4): The rules of the game in 89 seconds: obelisk, resources, upgrades, towers. On YouTube: https://youtu.be/JHT9oGcHeTc
+- [The battle, MP4, 1080p60, 85 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer.mp4): Fights, bosses and the hero of the game. On YouTube: https://youtu.be/i9hjFQr29fA
+- [How the game works, MP4, 1080p60, 89 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer2.mp4): The rules of the game in 89 seconds: obelisk, resources, upgrades, towers. On YouTube: https://youtu.be/dcI5evdJHMg
 
 ## Short clips without sound, 1170x400
 
