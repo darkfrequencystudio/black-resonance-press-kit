@@ -8,12 +8,12 @@ You play a metal guitarist. During a show he hits a chord so heavy that the whol
 
 - Steam page: https://store.steampowered.com/app/4592880/Black_Resonance_Obelisk_Siege/
 - Steam App ID: 4592880
-- Release: early 2027 (the exact date is not announced yet)
+- Release: coming soon (the exact date is not announced yet)
 - Price: US$9.99
 - Platform: Windows PC, on Steam
 - Genre: action tower defence, single-player
 - Modes: campaign with 10 levels on three difficulties, endless survival
-- Text: English, Russian, French, German, Spanish (Spain), Spanish (Latin America), Japanese, Korean, Polish, Portuguese (Brazil), Simplified Chinese
+- Text: English, Russian, French, German, Spanish (Spain), Spanish (Latin America), Japanese, Korean, Polish, Portuguese (Brazil), Simplified Chinese, Traditional Chinese, Turkish
 - Voice-over: English, Russian
 - Engine: Godot
 - Developer: Dark Frequency Studio (Roman, solo developer, Brisbane, Australia)
@@ -38,8 +38,18 @@ You play a metal guitarist. During a show he hits a chord so heavy that the whol
 
 ## Trailers
 
-- [The battle, MP4, 1080p60, 87 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer.mp4): Fights, bosses and the hero of the game. On YouTube: https://youtu.be/6XCiB58h-p8
+- [The battle, MP4, 1080p60, 85 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer.mp4): Fights, bosses and the hero of the game. On YouTube: https://youtu.be/6XCiB58h-p8
 - [How the game works, MP4, 1080p60, 89 MB](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/BlackResonance_Trailer2.mp4): The rules of the game in 89 seconds: obelisk, resources, upgrades, towers. On YouTube: https://youtu.be/JHT9oGcHeTc
+
+## Short clips without sound, 1170x400
+
+- [One chord too heavy](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_1_open.mp4)
+- [Every note leaves a crater](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_2_sound.mp4)
+- [Hold the obelisk](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_3_defence.mp4)
+- [Change the riff](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_4_wave.mp4)
+- [Tune lower. Hit harder.](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_5_bosses.mp4)
+- [Wear your victories](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_6_vest.mp4)
+- [No encore. Only the next wave.](https://darkfrequencystudio.github.io/black-resonance-press-kit/video/clip_7_survival.mp4)
 
 ## Screenshots, 1920x1080
 
@@ -58,7 +68,7 @@ You play a metal guitarist. During a show he hits a chord so heavy that the whol
 - [Face to face with the Juggernaut](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/08_juggernaut-charge.png)
 - [Close fight with an Ash Spitter](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/06_run-and-shoot-spitter.png)
 - [Upgraded towers cover the hero](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/15_shooting-ui.png)
-- [Gathering resources between the waves](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/15_gather-wood-ui.png)
+- [Gathering resources between the waves](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/14_gather-wood-ui.png)
 - [Choosing an upgrade after a level up](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/17_hero-upgrade-ui.png)
 - [Victory with a rare battle card](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/18_victory-battle-card-ui.png)
 - [The vest with patches for rare feats](https://darkfrequencystudio.github.io/black-resonance-press-kit/screenshots/19_vest-with-patches-ui.png)
